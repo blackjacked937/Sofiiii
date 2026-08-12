@@ -75,7 +75,6 @@
     line-height: 1;
   }
 
-  /* --- ANIMACIÓN Y ESTRUCTURA DEL SOBRE CORREGIDA --- */
   .envelope-wrap{
     position: relative;
     width: min(300px, 76vw);
@@ -83,19 +82,17 @@
     cursor: pointer;
     filter: drop-shadow(0 18px 30px var(--shadow));
     transition: transform .3s ease;
-    perspective: 1200px; /* Le da profundidad al giro de la solapa */
+    perspective: 1200px; 
   }
   .envelope-wrap:hover{ transform: translateY(-4px); }
   .envelope-wrap:focus-visible{ outline: 2px solid var(--lavender); outline-offset: 8px; border-radius: 10px; }
 
-  /* Fondo del sobre */
   .env-back{
     position: absolute; inset: 0;
     background: #2b183d; 
     border-radius: 10px;
     z-index: 1;
   }
-  /* La carta que se asoma */
   .letter-peek{
     position: absolute; left: 5%; right: 5%; bottom: 5%; top: 15%;
     background: var(--parchment);
@@ -103,13 +100,11 @@
     z-index: 2;
     box-shadow: 0 2px 15px rgba(0,0,0,0.2);
   }
-  /* Líneas simuladas en la carta */
   .letter-peek::after{
     content: '';
     position: absolute; left: 10%; right: 10%; top: 15%; bottom: 15%;
     background: repeating-linear-gradient(180deg, transparent, transparent 15px, rgba(140, 95, 176, 0.15) 15px, rgba(140, 95, 176, 0.15) 16px);
   }
-  /* Frente del sobre (el bolsillo recortado) */
   .env-front{
     position: absolute; inset: 0;
     background: #4a2e64;
@@ -117,7 +112,6 @@
     border-radius: 10px;
     z-index: 3;
   }
-  /* Solapa del sobre */
   .env-flap{
     position: absolute; top: 0; left: 0; right: 0; height: 60%;
     background: #6b4482;
@@ -127,7 +121,6 @@
     border-radius: 10px 10px 0 0;
     z-index: 4;
   }
-  /* Sello */
   .seal{
     position: absolute; top: 50%; left: 50%;
     width: 52px; height: 52px; margin: -26px 0 0 -26px;
@@ -140,20 +133,18 @@
     transition: transform .4s ease, opacity .4s ease;
   }
 
-  /* Estados al abrir */
   .envelope-wrap.opening .env-flap{
     transform: rotateX(180deg);
-    z-index: 1; /* La solapa pasa hacia atrás para no tapar la carta */
+    z-index: 1; 
   }
   .envelope-wrap.opening .seal{
     opacity: 0; 
     transform: scale(.4); 
   }
   .envelope-wrap.opening .letter-peek{ 
-    transform: translateY(-60%); /* La carta sale del sobre */
-    transition: transform .8s .4s ease; /* Espera a que se abra la solapa para salir */
+    transform: translateY(-60%); 
+    transition: transform .8s .4s ease; 
   }
-  /* --------------------------------------------------- */
 
   .hint{
     margin-top: 22px;
@@ -324,9 +315,9 @@
       <h2 class="headline">Para mi niña preciosa</h2>
 
       <div class="letter-text">
-        <p>Hoy 11 de agosto cumplimos cinco meses y quise hacerte algo especial, algo simple como una carta pero con todo mi amor para ti.</p>
-        <p>Desde que te conocí, mis días se sienten mucho más ligeros. No importa si ando estresado con mil cosas encima o si el día se puso pesado, saber que te tengo a ti hace que todo valga la pena. Te volviste mi lugar seguro y mi momento favorito de la rutina.</p>
-        <p>Quiero que sepas, directo y sin filtros, que te amo muchísimo. Te amo en los días relajados y en los estresantes, en cada mensaje, cada risa, y en todo lo que estamos construyendo juntos.</p>
+        <p>Hoy 11 de agosto cumplimos nuestros primeros cinco meses. Quise hacerte algo especial, algo que, aunque parezca simple como una carta, lleva escrito en cada línea todo el amor inmenso que te tengo. A veces me pongo a pensar en lo rápido que ha pasado el tiempo desde aquel primer día, y a la vez, siento que mi alma ya te conocía de toda la vida. Estos han sido los meses más bonitos, llenos de luz y de una paz que no sabía que necesitaba hasta que llegaste tú.</p>
+        <p>Desde que te conocí, mis días se sienten mucho más ligeros y tienen un color distinto. No importa si ando estresado con mil cosas de la escuela encima, si me frustro cuando algo no me sale, o si de plano el día se puso pesadísimo. Saber que al final de la jornada te tengo a ti, hace que absolutamente todo valga la pena. Te volviste mi refugio, mi lugar seguro y, sin dudarlo ni un segundo, el momento favorito de toda mi rutina. Eres esa pausa perfecta que mi mente y mi corazón siempre buscan.</p>
+        <p>Quiero que sepas, directo y sin filtros, que te amo muchísimo. Te amo con la misma fuerza en los días más relajados que en los estresantes. Amo cada mensaje de buenos días, cada risa que compartimos, la tranquilidad que me da simplemente estar a tu lado, y todo lo hermoso que estamos construyendo juntos. Me enamoro de ti todos los días un poquito más, porque me has enseñado que contigo, hasta lo más cotidiano y simple de la vida se vuelve extraordinario.</p>
       </div>
 
       <p class="months-title">la luna ha crecido cinco veces desde entonces</p>
@@ -335,7 +326,7 @@
       <p class="finale" id="finale">cinco lunas llenas, un solo cielo: el nuestro</p>
 
       <div class="letter-text" style="margin-top:24px;">
-        <p>Esto apenas empieza, mi niña. Y ya sea que veamos cinco meses más o muchísimos años más, quiero seguir dedicándote mis mejores proyectos y llenar una base de datos entera de nosotros.</p>
+        <p>Esto apenas empieza, mi niña. Y ya sea que veamos cinco meses más o muchísimos años más, quiero seguir dedicándote mis mejores proyectos, seguir creando cosas bonitas solo para verte sonreír, y llenar una base de datos entera de nosotros, repleta de puros recuerdos felices. Prometo seguir eligiéndote cada día, siempre.</p>
       </div>
 
       <p class="signature"><span>con todo mi amor,</span>Christian</p>
@@ -408,7 +399,6 @@
 
   function openEnvelope(){
     envelope.className = 'envelope-wrap opening';
-    // Aumenté el tiempo aquí de 800ms a 1400ms para que se alcance a ver completa la animación de la carta saliendo
     setTimeout(function(){
       envScreen.className = 'hidden';
       letterScreen.className = 'show';
